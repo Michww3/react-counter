@@ -1,9 +1,14 @@
 import React, { Component } from "react";
 import Counter from "../views/Counter";
 
-class CounterContainer extends Component {
-  constructor(props) {
+type State = {
+  count: number;
+};
+
+class CounterContainer extends Component<{}, State> {
+  constructor(props: {}) {
     super(props);
+
     this.state = { count: 0 };
 
     this.increment = this.increment.bind(this);
@@ -11,15 +16,17 @@ class CounterContainer extends Component {
     this.reset = this.reset.bind(this);
   }
 
-  increment() {
+  increment(): void {
     this.setState(prev => ({ count: prev.count + 1 }));
   }
 
-  decrement() {
-    this.setState(prev => ({ count: prev.count === 0 ? 0 : prev.count - 1 }));
+  decrement(): void {
+    this.setState(prev => ({
+      count: prev.count === 0 ? 0 : prev.count - 1
+    }));
   }
 
-  reset() {
+  reset(): void {
     this.setState({ count: 0 });
   }
 

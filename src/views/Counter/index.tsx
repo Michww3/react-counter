@@ -1,9 +1,15 @@
 import React from "react";
-import PropTypes from "prop-types";
 import { Button, Typography, Box } from "@mui/material";
 import styles from "./styles";
 
-const Counter = ({ count, increment, decrement, reset }) => (
+interface CounterProps {
+  count: number;
+  increment: () => void;
+  decrement: () => void;
+  reset: () => void;
+}
+
+const Counter = ({ count, increment, decrement, reset }: CounterProps) => (
   <Box sx={styles.container}>
     <Typography variant="h3">{count}</Typography>
     <Box sx={styles.buttons}>
@@ -13,12 +19,5 @@ const Counter = ({ count, increment, decrement, reset }) => (
     </Box>
   </Box>
 );
-
-Counter.propTypes = {
-  count: PropTypes.number.isRequired,
-  increment: PropTypes.func.isRequired,
-  decrement: PropTypes.func.isRequired,
-  reset: PropTypes.func.isRequired
-};
 
 export default Counter;
